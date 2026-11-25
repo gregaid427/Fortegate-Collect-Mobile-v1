@@ -5,7 +5,7 @@
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
-		<string>Fortegatecollect</string>
+		<string>Fortegate Collect</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>
@@ -45,6 +45,12 @@
 		<true/>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Fortegate Collect needs access to your photos so you can choose a profile picture.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>Fortegate Collect uses the camera so you can take a profile picture.</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>Fortegate Collect may use the microphone when recording video for your profile.</string>
 		<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>

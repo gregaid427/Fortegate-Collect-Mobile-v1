@@ -33,7 +33,12 @@ class _SettingsViewState extends State<SettingsView> {
   }
 
   Future<void> _pickImage() async {
-    final picked = await _picker.pickImage(source: ImageSource.gallery);
+    final picked = await _picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      imageQuality: 85,
+    );
     if (picked != null) {
       await _viewModel.setProfileImage(File(picked.path), context);
     }
