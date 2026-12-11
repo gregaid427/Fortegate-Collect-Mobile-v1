@@ -46,6 +46,18 @@ body.tab .island{display:none}
 body.tab .d1{width:640px;height:640px}
 body.tab .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 body.tab .grid2>*{margin:0!important}
+/* Play tablet: 9:16 canvas (viewport 1440x2560), tablet layout scaled up to fill the taller screen */
+body.tall .brand{top:150px}
+body.tall h1{top:330px}
+body.tall .sub{top:550px}
+body.tall .device{top:740px}
+body.tall .tinner{position:relative;width:calc(100% / 1.2);height:calc(100% / 1.2);transform:scale(1.2);transform-origin:top left}
+body.tall .grid2{display:block;padding:0 38px!important}
+body.tall .grid2>*{margin:0 0 26px!important}
+body.tall .sheet{top:620px}
+body.tall.s6 .ph{height:320px}
+body.tall.s6 .info{margin-top:48px}
+body.tall.s6 .irow{padding:36px 0}
 
 /* dashboard */
 .hero{background:var(--g);color:#fff;border-radius:0 0 46px 46px;padding:0 0 46px}
@@ -169,6 +181,7 @@ body.feat .stage{background:linear-gradient(120deg,#138a71 0%,var(--g) 50%,var(-
 const q=new URLSearchParams(location.search);
 const S=q.get('s')||'1';
 if(q.get('tab')) document.body.classList.add('tab');
+if(q.get('tall')) document.body.classList.add('tall','s'+S);
 const ms=n=>`<span class="ms">${n}</span>`;
 const sb=(light)=>`<div class="sb${light?' light':''}"><span>9:41</span><span>${ms('signal_cellular_alt')}${ms('wifi')}${ms('battery_full')}</span></div>`;
 
@@ -256,7 +269,7 @@ if(S==='feature'){
   const words=h.split(' '); const last=words.pop();
   st.innerHTML=`<div class="deco d1"></div><div class="deco d2"></div><div class="deco d3"></div>${brand}
   <h1>${words.join(' ')} <span style="white-space:nowrap">${last}<i></i></span></h1><div class="sub">${p}</div>
-  <div class="device"><div class="screen"><div class="island"></div>${fn()}</div></div>`;
+  <div class="device"><div class="screen"><div class="island"></div>${q.get('tall')?`<div class="tinner">${fn()}</div>`:fn()}</div></div>`;
 }
 document.fonts.ready.then(()=>document.body.setAttribute('data-ready','1'));
 </script>

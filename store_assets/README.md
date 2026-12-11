@@ -9,6 +9,10 @@ The screenshots recreate the app's real screens (same labels, colours and layout
 | App icon (512×512) | `app_icon_512.png` |
 | Feature graphic (1024×500) | `feature_graphic_1024x500.png` |
 | Phone screenshots (1080×1920) | `screenshots/01.png` … `06.png` |
+| 7-inch tablet screenshots (1080×1920, 9:16) | `tablet_7in/01.png` … `06.png` |
+| 10-inch tablet screenshots (1440×2560, 9:16) | `tablet_10in/01.png` … `06.png` |
+
+The tablet screenshots are portrait because the app is locked to portrait. Play needs 9:16 here, so the iPad images (3:4) cannot be reused. To re-render only these: `python3 src/render.py tablet` (add screen numbers, e.g. `tablet 2 4`, for just those).
 
 ## App Store (`appstore/`)
 
